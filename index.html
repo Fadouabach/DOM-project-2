@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Changeur de couleurs</title>
+    
+    <!-- Styles CSS purs - AUCUN framework ou librairie externe -->
+    <style>
+        /* Définit une police de base et centre le contenu */
+        body {
+            font-family: sans-serif;
+            background-color: #f3f4f6; /* bg-gray-100 */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 1rem;
+        }
+
+        /* Style pour le conteneur principal */
+        .container {
+            background-color: #ffffff;
+            padding: 2rem;
+            border-radius: 0.75rem; /* rounded-xl */
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); /* shadow-2xl */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem; /* space-y-8 */
+            max-width: 400px;
+            width: 100%;
+        }
+
+        /* Style pour le titre */
+        h1 {
+            font-size: 1.875rem; /* text-3xl */
+            font-weight: 700; /* font-bold */
+            color: #1f2937; /* text-gray-800 */
+        }
+
+        /* Style pour la boîte de couleur */
+        #color-box {
+            width: 10rem;
+            height: 10rem;
+            background-color: #9ca3af; /* bg-gray-400 (couleur initiale) */
+            border-radius: 0.5rem; /* rounded-lg */
+            border: 2px solid #d1d5db; /* border-2 border-gray-300 */
+            box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.06); /* shadow-inner */
+            transition: background-color 0.4s ease-in-out; /* Ajoute une transition douce */
+        }
+
+        /* Style pour le bouton */
+        #change-color-btn {
+            background-color: #4f46e5; /* bg-indigo-600 */
+            color: white;
+            font-weight: 600; /* font-semibold */
+            padding: 0.75rem 1.5rem; /* py-3 px-6 */
+            border-radius: 9999px; /* rounded-full */
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06); /* shadow-lg */
+            transition: background-color 0.3s, transform 0.3s, box-shadow 0.3s;
+        }
+
+        #change-color-btn:hover {
+            background-color: #4338ca; /* hover:bg-indigo-700 */
+            transform: scale(1.05); /* hover:scale-105 */
+        }
+
+        #change-color-btn:focus {
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.5); /* focus:ring-4 focus:ring-indigo-500 */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Conteneur principal -->
+    <div class="container">
+        
+        <!-- Titre -->
+        <h1>Changeur de couleurs</h1>
+        
+        <!-- Boîte de couleur (color-box) -->
+        <div id="color-box">
+            <!-- La couleur initiale est gérée par le CSS -->
+        </div>
+        
+        <!-- Bouton (change-color-btn) -->
+        <button id="change-color-btn">
+            Changer la couleur
+        </button>
+
+    </div>
+
+    <script>
+        // Fonction pour générer un code de couleur hexadécimal aléatoire
+        function getRandomColor() {
+            // Constantes des caractères hexadécimaux
+            const letters = '0123456789ABCDEF';
+            let color = '#';
+            // Ajoute 6 caractères aléatoires pour former le code hexadécimal
+            for (let i = 0; i < 6; i++) {
+                color += letters[Math.floor(Math.random() * 16)];
+            }
+            return color;
+        }
+
+        // Attend que le contenu du DOM soit entièrement chargé
+        document.addEventListener('DOMContentLoaded', () => {
+            // Sélectionne les éléments color-box et change-color-btn par leur ID
+            const colorBox = document.getElementById('color-box');
+            const changeColorBtn = document.getElementById('change-color-btn');
+
+            // Vérifie que les deux éléments existent avant d'ajouter l'écouteur d'événement
+            if (colorBox && changeColorBtn) {
+                // Ajoute un écouteur d'événement pour l'événement 'click'
+                changeColorBtn.addEventListener('click', () => {
+                    // 1. Génère une nouvelle couleur aléatoire
+                    const newColor = getRandomColor();
+                    
+                    // 2. Remplace la couleur d'arrière-plan de la boîte via le style JavaScript
+                    colorBox.style.backgroundColor = newColor;
+                });
+            } else {
+                console.error("Erreur : Impossible de trouver un élément nécessaire (color-box ou change-color-btn).");
+            }
+        });
+    </script>
+
+</body>
+</html>
